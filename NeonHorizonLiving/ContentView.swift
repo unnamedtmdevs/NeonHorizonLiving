@@ -2,20 +2,58 @@
 //  ContentView.swift
 //  NeonHorizonLiving
 //
-//  Created by Simon Bakhanets on 14.02.2026.
+//  Main content view with tab navigation
 //
 
 import SwiftUI
 
 struct ContentView: View {
+    @AppStorage(AppStorageKeys.hasCompletedOnboarding) private var hasCompletedOnboarding = false
+    @State private var selectedTab = 0
+    
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        ZStack {
+            if hasCompletedOnboarding {
+                mainTabView
+            } else {
+                OnboardingView(hasCompletedOnboarding: $hasCompletedOnboarding)
+            }
         }
-        .padding()
+    }
+    
+    private var mainTabView: some View {
+        TabView(selection: $selectedTab) {
+            DailyPlannerView()
+                .tabItem {
+                    Label("Planner", systemImage: "calendar")
+                }
+                .tag(0)
+            
+            HobbyTrackerView()
+                .tabItem {
+                    Label("Hobbies", systemImage: "star.fill")
+                }
+                .tag(1)
+            
+            PersonalGoalsView()
+                .tabItem {
+                    Label("Goals", systemImage: "flag.fill")
+                }
+                .tag(2)
+            
+            InspirationFeedView()
+                .tabItem {
+                    Label("Inspire", systemImage: "lightbulb.fill")
+                }
+                .tag(3)
+            
+            SettingsView(hasCompletedOnboarding: $hasCompletedOnboarding)
+                .tabItem {
+                    Label("Settings", systemImage: "gear")
+                }
+                .tag(4)
+        }
+        .accentColor(Theme.Colors.accent)
     }
 }
 
